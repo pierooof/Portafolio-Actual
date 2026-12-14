@@ -1,5 +1,9 @@
 {
   "name": "portafolio-actual",
   "compatibility_date": "2026-10-17",
+  "routes": [
+    { "pattern": "pierooof.dev", "custom_domain": true },
+    { "pattern": "portafolio.pierooof.dev", "custom_domain": true }
+  ],
   "assets": { "directory": "./dist" }
 }
