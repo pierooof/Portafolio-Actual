@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import Scramble from './Scramble';
 import Telemetry from './Telemetry';
+import Stack from './Stack';
 import { startDriver } from './driver';
 import { PrefsProvider, usePrefs } from './prefs';
 import { icons } from './icons';
-import { CV, FORM_KEY, links, socials, stack, marquee, experience, education, projects, ui } from './data';
+import { CV, FORM_KEY, links, socials, experience, education, projects, ui } from './data';
 
 const Icon = ({ name, size = 22, mono }) => {
   const { viewBox, fill, d } = icons[name];
@@ -115,6 +116,7 @@ const Hero = () => {
         ))}
       </h1>
       <div className="hero-copy">
+        <p className="who">Piero Funes<span>{tr(ui.role)}</span></p>
         <p className="lead">{tr(ui.lead)}</p>
         <div className="cta">
           <a href="#proyectos" className="btn-primary">{tr(ui.ctaProjects)}</a>
@@ -126,15 +128,12 @@ const Hero = () => {
         {projects.slice(0, 3).map((p, i) => (
           <li key={p.title} className={`shot s${i}`}>
             <a href={p.demo} target="_blank" rel="noopener noreferrer" aria-label={`${p.title}: ${tr(ui.demo)}`}>
-              <img src={p.shots[0].src} alt="" />
+              <img src={p.hero ?? p.shots[0].src} alt="" />
               <span className="tag label"><i />{p.title}</span>
             </a>
           </li>
         ))}
       </ul>
-      <div className="marquee" aria-hidden="true">
-        <div>{[...marquee, ...marquee].map((m, i) => <span key={i}>{m}</span>)}</div>
-      </div>
     </header>
   );
 };
@@ -198,7 +197,7 @@ const Projects = () => {
       <Heading className="h-xl">{ui.projects}</Heading>
       <div className="project-grid">
         {projects.map(p => (
-          <article key={p.title} className="project-card" style={{ '--c': p.accent }}>
+          <article key={p.title} id={`p-${p.title}`} className="project-card" style={{ '--c': p.accent }}>
             <div className="project-info">
               <Scramble as="h3" text={p.title} />
               <p>{tr(p.text)}</p>
@@ -230,29 +229,6 @@ const Projects = () => {
           <button type="button" className="lb-btn lb-next" onClick={() => go(1)} aria-label={tr(ui.lbNext)}>›</button>
         </>}
       </dialog>
-    </section>
-  );
-};
-
-const Stack = () => {
-  const { tr } = usePrefs();
-  return (
-    <section id="habilidades" className="section stack-sec">
-      <Heading className="h-xl">{ui.stack}</Heading>
-      <dl className="stack">
-        {stack.map(g => (
-          <div key={g.group.es}>
-            <dt className="label">{tr(g.group)}</dt>
-            <dd>
-              <ul className="chips">
-                {g.items.map(i => (
-                  <li key={i.name}>{i.icon && <img src={i.icon} alt="" width="28" height="28" loading="lazy" className={i.invert ? 'invert' : ''} />}<Scramble text={i.name} /></li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 };

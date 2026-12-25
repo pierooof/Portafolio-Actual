@@ -25,12 +25,119 @@ export const socials = [
 
 export const stack = [
   { group: { es: 'Frontend', en: 'Frontend' }, items: [t('HTML5', 'html5/html5-original'), t('CSS3', 'css3/css3-original'), t('JavaScript', 'javascript/javascript-original'), t('TypeScript', 'typescript/typescript-original'), t('React', 'react/react-original'), t('Tailwind CSS', 'tailwindcss/tailwindcss-original'), t('Bootstrap', 'bootstrap/bootstrap-original')] },
-  { group: { es: 'Backend', en: 'Backend' }, items: [t('Python', 'python/python-original'), t('Flask', 'flask/flask-original', true), t('Node.js', 'nodejs/nodejs-original'), t('PHP', 'php/php-original'), t('API REST')] },
-  { group: { es: 'Bases de datos', en: 'Databases' }, items: [t('MySQL', 'mysql/mysql-original', true), t('MongoDB', 'mongodb/mongodb-original')] },
-  { group: { es: 'Herramientas', en: 'Tools' }, items: [t('Git', 'git/git-original'), t('GitHub', 'github/github-original', true), t('Docker', 'docker/docker-original'), t('Railway'), t('Ubuntu', 'ubuntu/ubuntu-plain', true), t('VS Code', 'vscode/vscode-original')] },
+  { group: { es: 'Backend', en: 'Backend' }, items: [t('Python', 'python/python-original'), t('Flask', 'flask/flask-original', true), t('Node.js', 'nodejs/nodejs-original'), t('Express', 'express/express-original', true), t('PHP', 'php/php-original'), t('API REST')] },
+  { group: { es: 'Bases de datos', en: 'Databases' }, items: [t('MySQL', 'mysql/mysql-original', true), t('PostgreSQL', 'postgresql/postgresql-original'), t('Prisma', 'prisma/prisma-original', true)] },
+  { group: { es: 'Herramientas', en: 'Tools' }, items: [t('Git', 'git/git-original'), t('GitHub', 'github/github-original', true), t('Docker', 'docker/docker-original'), t('Vitest', 'vitest/vitest-original'), t('Playwright', 'playwright/playwright-original'), t('Railway'), t('Ubuntu', 'ubuntu/ubuntu-plain', true), t('VS Code', 'vscode/vscode-original')] },
 ];
 
-export const marquee = ['Python', 'Flask', 'React', 'TypeScript', 'Node.js', 'MySQL', 'MongoDB', 'Tailwind CSS', 'Git', 'Ubuntu', 'VS Code', 'Railway'];
+// Dónde se aplicó cada tecnología (solo lo comprobado en el código o en la experiencia).
+// La clave es el nombre en `stack`; lo que no está aquí se muestra sin enlace.
+// Cada uso: [título de proyecto o clave de `places`, cómo (es), cómo (en)].
+export const places = {
+  corner: { name: 'Corner Estudios', href: '#experiencia', kind: { es: 'Prácticas', en: 'Internship' } },
+  portfolio: { name: 'pierooof.dev', href: 'https://github.com/pierooof/Portafolio-Actual', kind: { es: 'Este portafolio', en: 'This portfolio' } },
+};
+
+const web = (resilio, respira, cafe, retro) => [['Resilio', ...resilio], ['Respira', ...respira], ['CaféPunto', ...cafe], ['RetroPlay', ...retro]];
+const corner = ['corner', 'Interfaces y componentes interactivos.', 'Interfaces and interactive components.'];
+const vcs = ['Control de versiones del proyecto.', 'Version control for the project.'];
+const ci = ['Integración continua con GitHub Actions.', 'Continuous integration with GitHub Actions.'];
+
+export const uses = {
+  Python: [
+    ['Resilio', 'Puntuación del test BAT-12 y consejos con Gemini.', 'BAT-12 scoring and advice with Gemini.'],
+    ['Respira', 'Web y worker que guarda el histórico diario.', 'Web app and a worker that stores daily history.'],
+  ],
+  Flask: [
+    ['Resilio', 'Rutas por blueprints: cuentas, test, paneles y administración.', 'Blueprint routes: accounts, test, dashboards and admin.'],
+    ['Respira', 'Blueprints, sesiones de usuario y límite de peticiones.', 'Blueprints, user sessions and rate limiting.'],
+  ],
+  PostgreSQL: [
+    ['Resilio', 'Base de datos, con migraciones Alembic.', 'Database, with Alembic migrations.'],
+    ['Hum', 'Datos y cola de trabajos con pg-boss.', 'Data and job queue with pg-boss.'],
+    ['Zenv', 'Secretos cifrados y auditoría, con un rol distinto por uso.', 'Encrypted secrets and audit log, with a separate role per use.'],
+    ['Shellf', 'Recursos y búsqueda ordenada por relevancia.', 'Items and relevance-ranked search.'],
+  ],
+  MySQL: [
+    ['Respira', 'Histórico diario y barrios favoritos.', 'Daily history and favourite neighbourhoods.'],
+    ['CaféPunto', 'Usuarios, registro de sellos y sesiones.', 'Users, stamp log and sessions.'],
+    ['RetroPlay', 'Usuarios, catálogo y reservas.', 'Users, catalogue and reservations.'],
+  ],
+  PHP: [
+    ['CaféPunto', 'MVC propio en PHP 8.3, sin framework.', 'Custom MVC in PHP 8.3, no framework.'],
+    ['RetroPlay', 'Cuentas, sesiones y reservas en el servidor.', 'Accounts, sessions and reservations on the server.'],
+  ],
+  HTML5: web(
+    ['Plantillas Jinja para cada panel.', 'Jinja templates for each dashboard.'],
+    ['Plantillas Jinja y mapa de distritos en SVG.', 'Jinja templates and an SVG district map.'],
+    ['Vistas de cliente, barista y administrador.', 'Customer, barista and admin views.'],
+    ['Páginas de catálogo, carrito y cuenta.', 'Catalogue, cart and account pages.'],
+  ),
+  CSS3: web(
+    ['Estilos propios por página, con temas.', 'Own per-page styles, with themes.'],
+    ['Hoja propia, adaptada a móvil.', 'Own stylesheet, adapted to mobile.'],
+    ['Modo claro y oscuro.', 'Light and dark mode.'],
+    ['Tema claro y oscuro y animaciones.', 'Light and dark theme and animations.'],
+  ),
+  JavaScript: [
+    ...web(
+      ['Interacción del test y cambio de tema.', 'Test interaction and theme switching.'],
+      ['Gráficas del histórico con Chart.js.', 'History charts with Chart.js.'],
+      ['Escáner de QR y búsqueda.', 'QR scanner and search.'],
+      ['Carrito persistido, filtros y favoritos.', 'Persistent cart, filters and favourites.'],
+    ),
+  ],
+  React: [
+    ['Hum', 'Panel y páginas de estado, con TanStack Query.', 'Dashboard and status pages, with TanStack Query.'],
+    ['Zenv', 'Interfaz completa, con TanStack Query.', 'Whole interface, with TanStack Query.'],
+    ['Shellf', 'Interfaz completa, con editor CodeMirror.', 'Whole interface, with a CodeMirror editor.'],
+    ['portfolio', 'Este sitio, con Vite.', 'This site, with Vite.'],
+    corner,
+  ],
+  TypeScript: [
+    ['Hum', 'Interfaz, API y worker, con tipos compartidos.', 'Interface, API and worker, with shared types.'],
+    ['Zenv', 'Interfaz y API, con esquemas y permisos compartidos.', 'Interface and API, with shared schemas and permissions.'],
+    ['Shellf', 'Cliente y servidor, con los mismos esquemas Zod.', 'Client and server, with the same Zod schemas.'],
+    corner,
+  ],
+  'Tailwind CSS': [...['Hum', 'Zenv', 'Shellf'].map(p => [p, 'Estilos de la interfaz, en claro y oscuro.', 'Interface styles, in light and dark.']), corner],
+  'Node.js': [
+    ['Hum', 'API con Express y worker de comprobaciones.', 'Express API and a worker that runs the checks.'],
+    ['Zenv', 'API con Express y cifrado con node:crypto.', 'Express API and encryption with node:crypto.'],
+    ['Shellf', 'API con Express, por módulos.', 'Modular Express API.'],
+    ['corner', 'Servicios backend integrados con el frontend.', 'Backend services integrated with the frontend.'],
+  ],
+  'API REST': [
+    ['Hum', 'API de monitores, incidencias y páginas de estado.', 'API for monitors, incidents and status pages.'],
+    ['Zenv', 'API de proyectos, entornos y variables, con permisos por rol.', 'API for projects, environments and variables, with role permissions.'],
+    ['Shellf', 'API de recursos, categorías y colecciones.', 'API for items, categories and collections.'],
+  ],
+  Express: [
+    ['Hum', 'API con validación Zod y límites por IP.', 'API with Zod validation and per-IP limits.'],
+    ['Zenv', 'Un solo proceso sirve la API y la web.', 'A single process serves the API and the web app.'],
+    ['Shellf', 'Rutas, controladores, servicios y repositorios.', 'Routes, controllers, services and repositories.'],
+  ],
+  Prisma: ['Hum', 'Zenv', 'Shellf'].map(p => [p, 'Modelo de datos y migraciones en PostgreSQL.', 'Data model and migrations on PostgreSQL.']),
+  Vitest: ['Hum', 'Zenv', 'Shellf'].map(p => [p, 'Tests unitarios y de integración.', 'Unit and integration tests.']),
+  Playwright: ['Hum', 'Zenv', 'Shellf'].map(p => [p, 'Tests de extremo a extremo en navegador.', 'End-to-end browser tests.']),
+  Docker: [
+    ['CaféPunto', 'Imagen de producción con Dockerfile.', 'Production image with a Dockerfile.'],
+    ['Respira', 'MySQL 8 local con Docker Compose.', 'Local MySQL 8 with Docker Compose.'],
+    ['Hum', 'Una imagen para los dos procesos.', 'One image for both processes.'],
+    ['Zenv', 'Docker Compose con Caddy y PostgreSQL.', 'Docker Compose with Caddy and PostgreSQL.'],
+    ['Shellf', 'Imagen con la API y el frontend.', 'Image with the API and the frontend.'],
+  ],
+  Railway: [
+    ['Resilio', 'Despliegue de la app y su base de datos.', 'Deployment of the app and its database.'],
+    ['Respira', 'Web y worker como servicios separados.', 'Web and worker as separate services.'],
+    ['CaféPunto', 'Despliegue de la imagen Docker.', 'Deployment of the Docker image.'],
+    ['Hum', 'Web y worker desplegados desde la misma imagen.', 'Web and worker deployed from the same image.'],
+    ['Zenv', 'Despliegue de la demo pública.', 'Deployment of the public demo.'],
+    ['Shellf', 'App detrás de un Worker de Cloudflare.', 'App behind a Cloudflare Worker.'],
+  ],
+  Git: [...web(vcs, vcs, vcs, vcs), ['Hum', ...vcs], ['Zenv', ...vcs], ['Shellf', ...vcs]],
+  GitHub: [...web(ci, ci, ci, ['Trabajo en equipo en un repositorio compartido.', 'Teamwork on a shared repository.']), ['Hum', ...ci], ['Zenv', ...ci]],
+};
 
 export const experience = [
   {
@@ -63,16 +170,81 @@ const s = (f, es, en) => ({ src: `projects/${f}.webp`, alt: { es, en } });
 
 export const projects = [
   {
+    title: 'Hum', accent: '#e2674f',
+    text: {
+      es: 'Monitor de disponibilidad y tiempo de respuesta para webs y APIs, con historial de incidencias y páginas de estado públicas.',
+      en: 'Uptime and response-time monitoring for websites and APIs, with incident history and public status pages.',
+    },
+    bullets: [
+      { es: 'Dos procesos en Node.js, web y worker, que se comunican solo a través de PostgreSQL, que también hace de cola de trabajos.', en: 'Two Node.js processes, web and worker, that talk only through PostgreSQL, which also acts as the job queue.' },
+      { es: 'Protección SSRF: cada dirección y cada redirección se validan antes de conectar.', en: 'SSRF protection: every address and every redirect is validated before connecting.' },
+      { es: 'Tests con Vitest y Playwright en GitHub Actions.', en: 'Vitest and Playwright tests on GitHub Actions.' },
+    ],
+    tags: ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Docker'],
+    shots: [
+      s('hum/monitores-oscuro', 'Panel de monitores en tema oscuro, con un sitio caído', 'Monitors dashboard in dark theme, with one site down'),
+      s('hum/monitor', 'Detalle de un monitor: disponibilidad y respuesta media', 'Monitor details: uptime and average response'),
+      s('hum/estado', 'Página de estado pública con 90 días de historial', 'Public status page with 90 days of history'),
+      s('hum/incidencias', 'Historial de incidencias con causa y duración', 'Incident history with cause and duration'),
+      s('hum/monitores-claro', 'Panel de monitores en tema claro', 'Monitors dashboard in light theme'),
+    ],
+    demo: 'https://hum.pierooof.dev/', code: 'https://github.com/pierooof/hum',
+  },
+  {
+    title: 'Zenv', accent: '#e6c229',
+    text: {
+      es: 'Gestor de variables de entorno cifradas, por proyecto y entorno, para no pasar archivos .env por chat. Cada lectura de un secreto queda registrada.',
+      en: 'Encrypted environment variable manager, by project and environment, so .env files are not shared over chat. Every secret read is logged.',
+    },
+    bullets: [
+      { es: 'Cifrado AES-256-GCM con una clave por proyecto, protegida a su vez por una clave maestra, y rotación de ambas.', en: 'AES-256-GCM encryption with one key per project, itself protected by a master key, and rotation of both.' },
+      { es: 'Cuatro roles, entornos protegidos, historial de versiones y comparador de entornos.', en: 'Four roles, protected environments, version history and environment comparison.' },
+      { es: 'Tests con Vitest y Playwright en GitHub Actions.', en: 'Vitest and Playwright tests on GitHub Actions.' },
+    ],
+    tags: ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Docker'],
+    shots: [
+      s('zenv/variables-claro', 'Variables de un entorno con un secreto revelado y sus versiones', 'Environment variables with one revealed secret and its versions'),
+      s('zenv/comparar', 'Comparador de entornos: variables iguales, diferentes o ausentes', 'Environment comparison: equal, different or missing variables'),
+      s('zenv/auditoria', 'Auditoría: quién leyó o cambió cada variable', 'Audit log: who read or changed each variable'),
+      s('zenv/entrada', 'Inicio de sesión', 'Sign in'),
+      s('zenv/variables-oscuro', 'Variables de un entorno en tema oscuro', 'Environment variables in dark theme'),
+    ],
+    demo: 'https://zenv.pierooof.dev/', code: 'https://github.com/pierooof/zenv',
+  },
+  {
+    title: 'Shellf', accent: '#6f8cf5',
+    hero: 'projects/shellf/movil.webp', // el tercer hueco del collage es vertical
+    text: {
+      es: 'Biblioteca personal de código, comandos, notas, configuraciones y enlaces: cada recurso es un libro en una balda y se encuentra en segundos.',
+      en: 'Personal library of code, commands, notes, configs and links: each item is a book on a shelf, found in seconds.',
+    },
+    bullets: [
+      { es: 'Búsqueda global con Ctrl+K en títulos, etiquetas y dentro del código, ordenada por relevancia en PostgreSQL.', en: 'Global Ctrl+K search across titles, tags and code, ranked by relevance in PostgreSQL.' },
+      { es: 'Colecciones que se comparten con un enlace, sin cuenta para quien lo recibe.', en: 'Collections shared through a link, with no account needed to view them.' },
+      { es: 'Tests con Vitest, Supertest y Playwright.', en: 'Tested with Vitest, Supertest and Playwright.' },
+    ],
+    tags: ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Docker'],
+    shots: [
+      s('shellf/inicio-claro', 'Inicio: cada recurso es un libro de color en una balda', 'Home: each item is a coloured book on a shelf'),
+      s('shellf/snippet', 'Página de un snippet con el código resaltado', 'Snippet page with highlighted code'),
+      s('shellf/busqueda', 'Búsqueda con filtros', 'Search with filters'),
+      s('shellf/coleccion', 'Colección compartida, sin iniciar sesión', 'Shared collection, without signing in'),
+      s('shellf/inicio-oscuro', 'Inicio en tema oscuro', 'Home in dark theme'),
+      s('shellf/movil', 'Inicio en móvil', 'Home on mobile'),
+    ],
+    demo: 'https://shellf.pierooof.dev/', code: 'https://github.com/pierooof/Shellf',
+  },
+  {
     title: 'Resilio', accent: '#3fb6a8',
     text: {
       es: 'Plataforma para detectar el síndrome de burnout digitalizando el test BAT-12, con métricas, gráficos de resultados y consejos generados con IA.',
       en: 'Platform that detects burnout by digitising the BAT-12 test, with metrics, result charts and AI-generated advice.',
     },
     bullets: [
-      { es: 'Modelo multitenant con roles (RR. HH., empleado, administrador) y un panel por rol.', en: 'Multi-tenant model with roles (HR, employee, admin) and a dashboard per role.' },
-      { es: 'Backend en Flask con rutas modulares y MySQL.', en: 'Flask backend with modular routes and MySQL.' },
+      { es: 'Modelo multitenant con cuatro roles (administrador, RR. HH., empleado y personal), cada uno con su panel.', en: 'Multi-tenant model with four roles (admin, HR, employee and personal), each with its own dashboard.' },
+      { es: 'Backend en Flask con rutas modulares y PostgreSQL.', en: 'Flask backend with modular routes and PostgreSQL.' },
     ],
-    tags: ['Python', 'Flask', 'MySQL', { es: 'IA', en: 'AI' }],
+    tags: ['Python', 'Flask', 'PostgreSQL', { es: 'IA', en: 'AI' }],
     shots: [
       s('resilio/dashboard', 'Panel personal con puntuación global, dimensiones y gráfico radar', 'Personal dashboard with overall score, dimensions and radar chart'),
       s('resilio/test', 'Test BAT-12', 'BAT-12 test'),
@@ -95,7 +267,7 @@ export const projects = [
       { es: 'Worker en un proceso aparte (APScheduler) que guarda el histórico diario con datos de Open-Meteo respetando los límites de su API.', en: 'Separate worker process (APScheduler) that stores daily history from Open-Meteo while respecting its API limits.' },
       { es: 'Usuarios con barrios favoritos y avisos por Telegram; tests con pytest.', en: 'Users with favourite neighbourhoods and Telegram alerts; tested with pytest.' },
     ],
-    tags: ['Python', 'Flask', 'MySQL', 'Leaflet', 'Telegram'],
+    tags: ['Python', 'Flask', 'MySQL', 'SVG', 'Telegram'],
     shots: [
       s('respira/mapa', 'Mapa de calidad del aire de Valencia', 'Valencia air quality map'),
       s('respira/ficha', 'Ficha de barrio: EAQI, contaminantes y polen', 'Neighbourhood card: EAQI, pollutants and pollen'),
@@ -137,14 +309,14 @@ export const projects = [
   {
     title: 'RetroPlay', accent: '#b58cf2',
     text: {
-      es: 'Alquiler de consolas y videojuegos retro: catálogo filtrable, carrito, pedidos y gestión de stock en tiempo real.',
-      en: 'Retro console and video game rentals: filterable catalogue, cart, orders and real-time stock management.',
+      es: 'Alquiler de consolas y videojuegos retro: catálogo filtrable, carrito y reservas. Proyecto en equipo.',
+      en: 'Retro console and video game rentals: filterable catalogue, cart and reservations. Team project.',
     },
     bullets: [
-      { es: 'Panel de administración para controlar el inventario.', en: 'Admin dashboard to manage the inventory.' },
-      { es: 'Frontend con JavaScript y Bootstrap sobre backend PHP.', en: 'JavaScript and Bootstrap frontend on a PHP backend.' },
+      { es: 'Carrito con cantidades y semanas de alquiler; los precios se recalculan en el servidor.', en: 'Cart with quantities and rental weeks; prices are recalculated on the server.' },
+      { es: 'Frontend en JavaScript sobre backend PHP, con tema claro y oscuro.', en: 'JavaScript frontend on a PHP backend, with light and dark themes.' },
     ],
-    tags: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap'],
+    tags: ['PHP', 'MySQL', 'JavaScript'],
     shots: [
       s('retroplay/inicio-dark', 'Catálogo en tema oscuro', 'Catalogue in dark theme'),
       s('retroplay/detalle-producto', 'Detalle de un producto', 'Product details'),
@@ -172,9 +344,10 @@ export const ui = {
   langSwitch: { es: 'Cambiar idioma a inglés', en: 'Switch language to Spanish' },
   badge: { es: 'Disponible para nuevas oportunidades', en: 'Open to new opportunities' },
   h1: { es: 'Del diseño / al deploy', en: 'From design / to deploy' },  // la barra separa las dos líneas; el punto ámbar lo pone el diseño
+  role: { es: 'Desarrollador web junior', en: 'Junior web developer' },
   lead: {
-    es: 'Creo herramientas y MVPs con Python y Flask, y vengo de prácticas con React, TypeScript y Node.js. Mi base en Psicología me ayuda a entender a los usuarios y convertir necesidades reales en soluciones prácticas.',
-    en: 'I build tools and MVPs with Python and Flask, and I come from an internship with React, TypeScript and Node.js. My background in Psychology helps me understand users and turn real needs into practical solutions.',
+    es: 'Creo aplicaciones web completas con TypeScript, React y Node.js, y también con Python y Flask. Mi base en Psicología me ayuda a entender a los usuarios y convertir necesidades reales en soluciones prácticas.',
+    en: 'I build full web apps with TypeScript, React and Node.js, and also with Python and Flask. My background in Psychology helps me understand users and turn real needs into practical solutions.',
   },
   ctaProjects: { es: 'Ver proyectos', en: 'View projects' },
   heroShots: { es: 'Demos en producción', en: 'Live demos' },
@@ -183,8 +356,8 @@ export const ui = {
   mailLabel: { es: 'Escríbeme', en: 'Write to me' },
   top: { es: 'Volver al inicio', en: 'Back to top' },
   aboutWhoami: {
-    es: 'Estudiante de Desarrollo de Aplicaciones Web enfocado en crear herramientas y MVPs de forma ágil con Python y Flask.',
-    en: 'Web Application Development student focused on quickly building tools and MVPs with Python and Flask.',
+    es: 'Estudiante de Desarrollo de Aplicaciones Web. Construyo aplicaciones completas, de la base de datos a la interfaz, y las publico.',
+    en: 'Web Application Development student. I build complete apps, from the database to the interface, and ship them.',
   },
   aboutContext: {
     es: 'Mi paso por Psicología y mi experiencia en soporte y atención al cliente me permiten detectar fricciones en los flujos de trabajo de los usuarios y resolverlas con software.',
@@ -201,6 +374,12 @@ export const ui = {
   demo: { es: 'Ver demo', en: 'Live demo' },
   code: { es: 'Ver código', en: 'View code' },
   stack: { es: 'Stack', en: 'Stack' },
+  usedIn: { es: 'Ver dónde lo usé', en: 'See where I used it' },
+  relProjects: { es: 'Proyectos', en: 'Projects' },
+  relOther: { es: 'Experiencia y otros', en: 'Experience and more' },
+  sphereHint: { es: 'Gira la esfera y elige un logo', en: 'Spin the sphere and pick a logo' },
+  spherePause: { es: 'Pausar el giro', en: 'Pause rotation' },
+  spherePlay: { es: 'Reanudar el giro', en: 'Resume rotation' },
   contact: { es: 'Hablemos', en: 'Let’s talk' },
   form: {
     name: { es: 'Nombre', en: 'Name' },
@@ -222,9 +401,9 @@ export const ui = {
     linkedin: { es: 'Conectemos profesionalmente', en: 'Let’s connect professionally' },
     email: { es: 'pierofl2005@gmail.com', en: 'pierofl2005@gmail.com' },
   },
-  title: { es: 'Piero Funes | Desarrollador web junior · Python, Flask y React', en: 'Piero Funes | Junior web developer · Python, Flask & React' },
+  title: { es: 'Piero Funes | Desarrollador web junior · TypeScript, React y Python', en: 'Piero Funes | Junior web developer · TypeScript, React & Python' },
   description: {
-    es: 'Portafolio de Piero Funes, desarrollador web junior. Python, Flask, React, TypeScript, MySQL y MongoDB. Proyectos en producción: Resilio, Respira y CaféPunto.',
-    en: 'Portfolio of Piero Funes, junior web developer. Python, Flask, React, TypeScript, MySQL and MongoDB. Projects in production: Resilio, Respira and CaféPunto.',
+    es: 'Portafolio de Piero Funes, desarrollador web junior. TypeScript, React, Node.js, Python, Flask y PostgreSQL. Proyectos en producción: Hum, Zenv, Shellf, Resilio, Respira y CaféPunto.',
+    en: 'Portfolio of Piero Funes, junior web developer. TypeScript, React, Node.js, Python, Flask and PostgreSQL. Projects in production: Hum, Zenv, Shellf, Resilio, Respira and CaféPunto.',
   },
 };

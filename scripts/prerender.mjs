@@ -9,6 +9,14 @@ import { createServer } from 'vite';
 const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
 const { default: App } = await vite.ssrLoadModule('/src/App.jsx');
 const html = renderToString(createElement(App));
+// Cada uso del stack apunta a una tecnología, un proyecto o sitio reales y tiene texto en los dos idiomas
+const { uses, places, projects, stack } = await vite.ssrLoadModule('/src/data.js');
+const techs = new Set(stack.flatMap(g => g.items.map(i => i.name)));
+const names = new Set([...projects.map(p => p.title), ...Object.keys(places)]);
+for (const [tech, list] of Object.entries(uses)) {
+  const bad = !techs.has(tech) || list.some(([key, es, en]) => !names.has(key) || !es || !en);
+  if (bad) throw new Error(`uses: entrada inválida en "${tech}"`);
+}
 await vite.close();
 
 const file = 'dist/index.html';

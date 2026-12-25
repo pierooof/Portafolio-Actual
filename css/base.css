@@ -125,7 +125,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 650; line-height: 1;
 .skip-link:focus { left: 0; }
 
 /* ---------- 7. MOVIMIENTO ---------- */
-@keyframes scroll { to { transform: translateX(-50%); } }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes ping { from { opacity: .9; scale: 1; } to { opacity: 0; scale: 3.2; } }
 @keyframes rise { from { opacity: 0; transform: translateY(32px); } }
